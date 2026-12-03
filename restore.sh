@@ -51,7 +51,12 @@ rm -rf "$TMP"
 #    on first use it downloads its style library into ~/lemo-opuscar
 TMP="$(mktemp -d)"
 if git clone -q --depth 1 https://github.com/lemomo-ai/lemo-opuscar "$TMP/lemo"; then
-  rm -rf "$DEST/lemo-opuscar"; cp -a "$TMP/lemo/plugin/skills/lemo-opuscar" "$DEST/lemo-opuscar"; echo "installed lemo-opuscar"
+  rm -rf "$DEST/lemo-opuscar"; cp -a "$TMP/lemo/plugin/skills/lemo-opuscar" "$DEST/lemo-opuscar"
+  # point it at ffmpeg 7 in ~/.local/opt/ffmpeg7 (installed below), leaving the system ffmpeg for other skills
+  S="$DEST/lemo-opuscar"
+  perl -0pi -e 's|(set -e\n)|$1# ffmpeg 7 installed beside the system ffmpeg 6.1 (Ubuntu 24.04) is used first\n[ -x "\$HOME/.local/opt/ffmpeg7/ffmpeg" ] \&\& PATH="\$HOME/.local/opt/ffmpeg7:\$PATH" \&\& export PATH\n|' "$S/scripts/setup.sh"
+  perl -0pi -e 's|(1\. \*\*Get the library\.\*\*)|**ffmpeg 7 on this machine:** if `~/.local/opt/ffmpeg7/ffmpeg` exists, start every shell command that runs library tools, `build.sh` or `mux.sh` with `export PATH="\$HOME/.local/opt/ffmpeg7:\$PATH" &&` (the system ffmpeg is 6.x, which the library rejects; other skills keep using the system one).\n\n$1|' "$S/SKILL.md"
+  echo "installed lemo-opuscar"
 else
   echo "could not download lemo-opuscar from github.com/lemomo-ai/lemo-opuscar"
 fi
@@ -85,7 +90,20 @@ if [ ! -s "$ANIM/kit/vendor/gsap.min.js" ]; then
 fi
 bash "$ANIM/kit/setup.sh"
 
-# Lemo-Opuscar: style library and its core packages (it also needs ffmpeg 7+, which Ubuntu 24.04 does not ship)
+# Lemo-Opuscar needs ffmpeg 7+ (Ubuntu 24.04 ships 6.1): a checked static build into ~/.local/opt/ffmpeg7,
+# used only by Lemo-Opuscar. In a cloud session johnvansickle.com must be an allowed host.
+FF7="$HOME/.local/opt/ffmpeg7"
+if [ ! -x "$FF7/ffmpeg" ] && ! ffmpeg -version 2>/dev/null | head -1 | grep -qE 'version n?([7-9]|[1-9][0-9])\.'; then
+  T="$(mktemp -d)"; U=https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+  if curl -sSfL -o "$T/ff.tar.xz" "$U" && curl -sSfL -o "$T/ff.md5" "$U.md5" \
+     && (cd "$T" && echo "$(cut -d' ' -f1 ff.md5)  ff.tar.xz" | md5sum -c --quiet -) && tar xJf "$T/ff.tar.xz" -C "$T"; then
+    mkdir -p "$FF7" && cp "$T"/ffmpeg-*-static/ffmpeg "$T"/ffmpeg-*-static/ffprobe "$FF7"/ && echo "installed ffmpeg 7 in $FF7"
+  else
+    echo "could not get ffmpeg 7 from johnvansickle.com: lemo-opuscar can't export films until it is installed"
+  fi
+  rm -rf "$T"
+fi
+# Lemo-Opuscar: style library and its core packages
 sh "$DEST/lemo-opuscar/scripts/setup.sh" && sh "$DEST/lemo-opuscar/scripts/setup.sh" deps
 
 # OpenMontage: a whole project (AGPL), cloned from its own repo

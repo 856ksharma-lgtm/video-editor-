@@ -22,7 +22,7 @@ Skills for making video and animation with Claude Code, collected from their ori
 | Skill | Source | Why not stored here |
 |---|---|---|
 | remotion-* (14) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | No licence for redistribution |
-| lemo-opuscar | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Its instructions are CC BY-NC (non-commercial). On first use it downloads its style library into `~/lemo-opuscar`. Needs ffmpeg 7+ (Ubuntu 24.04 has 6.1) |
+| lemo-opuscar | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Its instructions are CC BY-NC (non-commercial). On first use it downloads its style library into `~/lemo-opuscar`. Needs ffmpeg 7+ (Ubuntu 24.04 has 6.1): `restore.sh` installs a checked static build into `~/.local/opt/ffmpeg7`, used only by this skill |
 | OpenMontage (project, with 49 project skills) | [openmontageinc/openmontage](https://github.com/openmontageinc/openmontage) | A whole project (AGPL), not a skill folder. Installed only with `--openmontage`, into `~/openmontage`; open that folder to use it |
 
 ## Install
@@ -35,7 +35,7 @@ Copies the skills into `~/.claude/skills` and installs their dependencies. Optio
 
 API keys are never stored here. ghost-editor's Gemini key goes in `~/.claude/skills/ghost-editor/.env`.
 
-In a Claude Code cloud session, some downloads need their hosts allowed in the environment's network settings: `mixkit.co` and `assets.mixkit.co` (ghost-editor sounds), `api.openverse.org`, `cdn.freesound.org`, `upload.wikimedia.org` and `live.staticflickr.com` (openverse).
+In a Claude Code cloud session, some downloads need their hosts allowed in the environment's network settings: `mixkit.co` and `assets.mixkit.co` (ghost-editor sounds), `api.openverse.org`, `cdn.freesound.org`, `upload.wikimedia.org` and `live.staticflickr.com` (openverse), `johnvansickle.com` (ffmpeg 7 for lemo-opuscar).
 
 ## Local changes to the originals
 
