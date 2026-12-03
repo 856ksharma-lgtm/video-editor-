@@ -47,6 +47,16 @@ else
 fi
 rm -rf "$TMP"
 
+# 4. Lemo-Opuscar: its instructions are CC BY-NC, so the skill is fetched from its own repo;
+#    on first use it downloads its style library into ~/lemo-opuscar
+TMP="$(mktemp -d)"
+if git clone -q --depth 1 https://github.com/lemomo-ai/lemo-opuscar "$TMP/lemo"; then
+  rm -rf "$DEST/lemo-opuscar"; cp -a "$TMP/lemo/plugin/skills/lemo-opuscar" "$DEST/lemo-opuscar"; echo "installed lemo-opuscar"
+else
+  echo "could not download lemo-opuscar from github.com/lemomo-ai/lemo-opuscar"
+fi
+rm -rf "$TMP"
+
 if [ "$NODEPS" = 1 ]; then
   [ "$OPENMONTAGE" = 1 ] && echo "--openmontage skipped with --no-deps"
   exit 0
@@ -74,6 +84,9 @@ if [ ! -s "$ANIM/kit/vendor/gsap.min.js" ]; then
   rm -rf "$T"
 fi
 bash "$ANIM/kit/setup.sh"
+
+# Lemo-Opuscar: style library and its core packages (it also needs ffmpeg 7+, which Ubuntu 24.04 does not ship)
+sh "$DEST/lemo-opuscar/scripts/setup.sh" && sh "$DEST/lemo-opuscar/scripts/setup.sh" deps
 
 # OpenMontage: a whole project (AGPL), cloned from its own repo
 if [ "$OPENMONTAGE" = 1 ]; then
