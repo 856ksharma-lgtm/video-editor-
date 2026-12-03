@@ -1,16 +1,28 @@
 # Claude Code skills
 
-18 Claude Code skills: 4 MIT-licensed skills stored here, plus the 14 Remotion skills, which the install script downloads from Remotion's own repo (they have no licence for redistribution, so they are not copied here).
+Skills for making video and animation with Claude Code, collected from their original repositories, plus an install script.
+
+## What's here
+
+**Stored in this repo** (MIT licence, each skill keeps its licence file):
 
 | Skill | Source | What it does |
 |---|---|---|
 | ffmpeg-skill | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | Edit video and audio with local FFmpeg |
 | ghost-editor | [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor) | Turn a talking-head recording into a finished vertical reel |
-| remotion-* (14, downloaded by `restore.sh`) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | Make videos in code with Remotion |
 | reanimate | [niazmorshed2007/reanimate](https://github.com/niazmorshed2007/reanimate) | Clone an animation from a site or video, verified frame by frame |
 | cinematic-film | [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill) | Narrated cinematic films made from code |
+| huashu-art-motion | [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | Art-style and explainer animation (instructions in Chinese) |
+| gsap-* (8) | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | GSAP animation: core, timeline, ScrollTrigger, plugins, React, other frameworks, utils, performance |
+| 11 animation skills | [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | breakdown, dan-koe, graph, kurzgesagt, low-poly, map-route, minecraft, minimalistic-graphics, stick-figure, zach-d-films, zach-3d-films (in `bundles/`, kept together with their kit) |
+| openverse | written for this repo | Find and download openly licensed images and audio from Openverse, with credit lines |
 
-Each skill stored here keeps its original MIT licence file.
+**Downloaded from their own repos by `restore.sh`:**
+
+| Skill | Source | Why not stored here |
+|---|---|---|
+| remotion-* (14) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | No licence for redistribution |
+| OpenMontage (project, with 49 project skills) | [openmontageinc/openmontage](https://github.com/openmontageinc/openmontage) | A whole project (AGPL), not a skill folder. Installed only with `--openmontage`, into `~/openmontage`; open that folder to use it |
 
 ## Install
 
@@ -18,12 +30,15 @@ Each skill stored here keeps its original MIT licence file.
 bash restore.sh
 ```
 
-It copies the skills into `~/.claude/skills` and installs their dependencies. `bash restore.sh --no-deps` installs the skills only, without dependencies. Start a new Claude Code session afterwards so they load.
+Copies the skills into `~/.claude/skills` and installs their dependencies. Options: `--no-deps` installs the skills only; `--openmontage` also clones and sets up OpenMontage. Start a new Claude Code session afterwards so the skills load.
 
-ghost-editor's Gemini key is not stored here: put `GEMINI_API_KEY=...` in `~/.claude/skills/ghost-editor/.env`.
+API keys are never stored here. ghost-editor's Gemini key goes in `~/.claude/skills/ghost-editor/.env`.
+
+In a Claude Code cloud session, some downloads need their hosts allowed in the environment's network settings: `mixkit.co` and `assets.mixkit.co` (ghost-editor sounds), `api.openverse.org`, `cdn.freesound.org`, `upload.wikimedia.org` and `live.staticflickr.com` (openverse).
 
 ## Local changes to the originals
 
 - **ghost-editor:** the retired Gemini models `gemini-2.5-flash` and `gemini-2.5-pro` are replaced with `gemini-3.5-flash`.
-- **reanimate:** Playwright is pinned to 1.63.0 instead of 1.64.1, to use the Chromium already installed in Claude Code cloud sessions.
+- **reanimate, animation kit, huashu-art-motion:** Playwright is pinned to 1.63.0, to use the Chromium already installed in Claude Code cloud sessions.
+- **Animation kit:** `restore.sh` gets GSAP from npm instead of cdnjs, and skips onnxruntime's GPU download (needed for HyperFrames on machines without a GPU).
 - **ffmpeg-skill, ghost-editor:** their `.github` CI folders are left out.

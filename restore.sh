@@ -1,20 +1,44 @@
 #!/usr/bin/env bash
-# Copies every skill in skills/ into ~/.claude/skills and installs their dependencies.
-# Usage: bash restore.sh            (skills + dependencies)
-#        bash restore.sh --no-deps  (copy the skills only)
+# Installs every skill in this repo into ~/.claude/skills, plus the ones fetched from their own repos,
+# and installs their dependencies.
+#   bash restore.sh                 skills + dependencies
+#   bash restore.sh --no-deps       skills only
+#   bash restore.sh --openmontage   also clone and set up the OpenMontage project in ~/openmontage
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="$HOME/.claude/skills"
+NODEPS=0; OPENMONTAGE=0
+for arg in "$@"; do
+  case "$arg" in
+    --no-deps) NODEPS=1 ;;
+    --openmontage) OPENMONTAGE=1 ;;
+    *) echo "unknown option: $arg"; exit 2 ;;
+  esac
+done
 mkdir -p "$DEST"
+
+# 1. skills stored in this repo
 for d in "$HERE"/skills/*/; do
   n="$(basename "$d")"
   rm -rf "$DEST/$n.new" && cp -a "$d" "$DEST/$n.new"
-  # keep a saved ghost-editor .env (API keys) across re-installs
+  # keep a saved .env (API keys) across re-installs
   [ -f "$DEST/$n/.env" ] && cp -a "$DEST/$n/.env" "$DEST/$n.new/.env"
   rm -rf "$DEST/$n" && mv "$DEST/$n.new" "$DEST/$n"
   echo "installed $n"
 done
-# Remotion skills: no licence for redistribution, so they are fetched from Remotion's own repo
+
+# 2. animation skills: the skills need their kit next to them, so the folder is kept whole
+#    in ~/.claude/claude-animation-skills and each skill is linked into ~/.claude/skills
+ANIM="$HOME/.claude/claude-animation-skills"
+mkdir -p "$ANIM"
+cp -a "$HERE"/bundles/claude-animation-skills/. "$ANIM"/
+for d in "$ANIM"/skills/*/; do
+  n="$(basename "$d")"
+  if [ -e "$DEST/$n" ] && [ ! -L "$DEST/$n" ]; then echo "skip $n: $DEST/$n exists and is not a link"; continue; fi
+  ln -sfn "${d%/}" "$DEST/$n"; echo "linked $n"
+done
+
+# 3. Remotion skills: no licence for redistribution, so they are fetched from Remotion's own repo
 TMP="$(mktemp -d)"
 if git clone -q --depth 1 https://github.com/remotion-dev/skills "$TMP/remotion"; then
   for d in "$TMP"/remotion/skills/*/; do n="$(basename "$d")"; rm -rf "$DEST/$n"; cp -a "$d" "$DEST/$n"; echo "installed $n"; done
@@ -22,18 +46,43 @@ else
   echo "could not download the Remotion skills from github.com/remotion-dev/skills"
 fi
 rm -rf "$TMP"
-[ "${1:-}" = "--no-deps" ] && exit 0
+
+if [ "$NODEPS" = 1 ]; then
+  [ "$OPENMONTAGE" = 1 ] && echo "--openmontage skipped with --no-deps"
+  exit 0
+fi
 
 echo "--- dependencies"
-command -v apt-get >/dev/null && { apt-get install -y -q libegl1 >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q libegl1 >/dev/null 2>&1); }
+if command -v apt-get >/dev/null; then
+  apt-get install -y -q libegl1 >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q libegl1 >/dev/null 2>&1)
+fi
 python3 -m pip install -q openai-whisper opencv-python google-genai 'skia-python>=87.6' numpy pillow scipy
+# onnxruntime-node (pulled in by HyperFrames) otherwise tries to download GPU files and fails without a GPU
+grep -q 'onnxruntime-node-install-cuda' "$HOME/.npmrc" 2>/dev/null || echo 'onnxruntime-node-install-cuda=skip' >> "$HOME/.npmrc"
+
 # ghost-editor sound effects and music beds (downloaded from mixkit.co, not stored in git)
 python3 "$DEST/ghost-editor/scripts/library_restore.py" --music-only
 python3 "$DEST/ghost-editor/scripts/library_restore.py" --sfx-only
+
 # reanimate script packages (needs bun)
 if command -v bun >/dev/null; then (cd "$DEST/reanimate/scripts" && bun install --silent); else echo "bun not found: reanimate needs it (https://bun.sh)"; fi
+
+# animation kit: GSAP from npm (its setup script uses cdnjs, which cloud sessions may block), then the kit's own setup
+if [ ! -s "$ANIM/kit/vendor/gsap.min.js" ]; then
+  T="$(mktemp -d)"
+  (cd "$T" && npm pack -s gsap@3.12.5 >/dev/null && tar xzf gsap-3.12.5.tgz) && mkdir -p "$ANIM/kit/vendor" && cp "$T/package/dist/gsap.min.js" "$ANIM/kit/vendor/"
+  rm -rf "$T"
+fi
+bash "$ANIM/kit/setup.sh"
+
+# OpenMontage: a whole project (AGPL), cloned from its own repo
+if [ "$OPENMONTAGE" = 1 ]; then
+  if [ ! -d "$HOME/openmontage/.git" ]; then git clone -q --depth 1 https://github.com/openmontageinc/openmontage "$HOME/openmontage"; fi
+  (cd "$HOME/openmontage" && make setup)
+fi
 
 echo "--- checks"
 bash "$DEST/ghost-editor/scripts/doctor.sh" 2>&1 | tail -1
 python3 "$DEST/cinematic-film/scripts/check_setup.py" 2>&1 | tail -1
 echo "Gemini key for ghost-editor: put GEMINI_API_KEY=... in $DEST/ghost-editor/.env (it is never committed)."
+echo "Start a new Claude Code session so the skills load."
