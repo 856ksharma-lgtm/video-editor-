@@ -30,6 +30,8 @@ Skills for making video and animation with Claude Code, collected from their ori
 | hyperframes (plugin, 9 skills) | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Packaged as a Claude Code plugin (Apache-2.0) |
 | OpenMontage (project, with 49 project skills) | [openmontageinc/openmontage](https://github.com/openmontageinc/openmontage) | A whole project (AGPL), not a skill folder. Installed only with `--openmontage`, into `~/openmontage`; open that folder to use it |
 
+See [GUIDE.md](GUIDE.md) for every skill grouped by what you want to make, and how to use them in a new chat.
+
 ## Install
 
 ```bash
