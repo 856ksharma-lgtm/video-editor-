@@ -15,6 +15,7 @@ Skills for making video and animation with Claude Code, collected from their ori
 | huashu-art-motion | [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | Art-style and explainer animation (instructions in Chinese) |
 | gsap-* (8) | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | GSAP animation: core, timeline, ScrollTrigger, plugins, React, other frameworks, utils, performance |
 | 11 animation skills | [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | breakdown, dan-koe, graph, kurzgesagt, low-poly, map-route, minecraft, minimalistic-graphics, stick-figure, zach-d-films, zach-3d-films (in `bundles/`, kept together with their kit) |
+| explainer-default, explainer-engaging, explainer-high-energy, motion-broll, object-separation, sound-effects | [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) | Code-rendered product explainers and promos, motion B-roll for talking-head videos, background separation (SAM 2) and sound-effect passes |
 | openverse | written for this repo | Find and download openly licensed images and audio from Openverse, with credit lines |
 
 **Downloaded from their own repos by `restore.sh`:**
@@ -23,7 +24,8 @@ Skills for making video and animation with Claude Code, collected from their ori
 |---|---|---|
 | remotion-* (14) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | No licence for redistribution |
 | lemo-opuscar | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Its instructions are CC BY-NC (non-commercial). On first use it downloads its style library into `~/lemo-opuscar`. Needs ffmpeg 7+ (Ubuntu 24.04 has 6.1): `restore.sh` installs a checked static build into `~/.local/opt/ffmpeg7`, used only by this skill |
-| designer-skills (9 plugins, 111 skills plus slash commands such as `/start-here`) | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | Packaged as Claude Code plugins: `restore.sh` installs them with `claude plugin install` |
+| designer-skills (33 plugins: the repo's 9, with 111 skills and slash commands such as `/start-here`, plus 24 from the author's program-management, design-leadership, AI-design and inclusive-design repos) | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | Packaged as Claude Code plugins: `restore.sh` installs them with `claude plugin install` |
+| hyperframes (plugin, 9 skills) | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Packaged as a Claude Code plugin (Apache-2.0) |
 | OpenMontage (project, with 49 project skills) | [openmontageinc/openmontage](https://github.com/openmontageinc/openmontage) | A whole project (AGPL), not a skill folder. Installed only with `--openmontage`, into `~/openmontage`; open that folder to use it |
 
 ## Install

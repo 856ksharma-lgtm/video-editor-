@@ -62,12 +62,20 @@ else
 fi
 rm -rf "$TMP"
 
-# 5. designer-skills: Claude Code plugins (skills + slash commands such as /start-here), installed with the claude CLI
+# 5. Claude Code plugins: designer-skills (skills + slash commands such as /start-here), installed with the claude CLI
 if command -v claude >/dev/null; then
   claude plugin marketplace add Owl-Listener/designer-skills >/dev/null 2>&1 || claude plugin marketplace update designer-skills >/dev/null 2>&1
-  for p in design-research design-systems ux-strategy ui-design interaction-design prototyping-testing design-ops designer-toolkit visual-critique; do
+  # the 9 plugins in designer-skills itself, then 24 from the same author's other repos listed in its catalogue
+  for p in design-research design-systems ux-strategy ui-design interaction-design prototyping-testing design-ops designer-toolkit visual-critique \
+           program-planning stakeholder-comms delivery-execution cross-functional-alignment measurement-ops process-design \
+           people-management team-building design-strategy org-influence operating-cadence leadership-craft \
+           model-interaction-design ai-alignment-reasoning system-behavior-shaping evaluation design-agent-orchestration prompt-architecture \
+           cognitive-accessibility inclusive-interaction accessible-content inclusive-personas adaptive-interfaces accessibility-decisions; do
     claude plugin install "$p@designer-skills" --scope user >/dev/null 2>&1 && echo "installed plugin $p" || echo "could not install plugin $p"
   done
+  # HyperFrames (HeyGen): 9 skills for making videos from HTML
+  claude plugin marketplace add heygen-com/hyperframes >/dev/null 2>&1 || claude plugin marketplace update hyperframes >/dev/null 2>&1
+  claude plugin install hyperframes@hyperframes --scope user >/dev/null 2>&1 && echo "installed plugin hyperframes" || echo "could not install plugin hyperframes"
 else
   echo "claude CLI not found: install designer-skills in Claude Code with /plugin marketplace add Owl-Listener/designer-skills"
 fi
