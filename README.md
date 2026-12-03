@@ -27,6 +27,7 @@ Skills for making video and animation with Claude Code, collected from their ori
 | designer-skills (33 plugins: the repo's 9, with 111 skills and slash commands such as `/start-here`, plus 24 from the author's program-management, design-leadership, AI-design and inclusive-design repos) | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | Packaged as Claude Code plugins: `restore.sh` installs them with `claude plugin install` |
 | motion-graphic (plugin) | [JakeB-5/motion-graphic-skill](https://github.com/JakeB-5/motion-graphic-skill) | Packaged as a Claude Code plugin (MIT); `restore.sh` also installs puppeteer-core for its checker |
 | threejs-* (28) | [scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills) | Installed with its own npm installer (MIT) |
+| watch (plugin) | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | Packaged as a Claude Code plugin (MIT) |
 | hyperframes (plugin, 9 skills) | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Packaged as a Claude Code plugin (Apache-2.0) |
 | OpenMontage (project, with 49 project skills) | [openmontageinc/openmontage](https://github.com/openmontageinc/openmontage) | A whole project (AGPL), not a skill folder. Installed only with `--openmontage`, into `~/openmontage`; open that folder to use it |
 

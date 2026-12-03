@@ -10,6 +10,14 @@ Every skill installed by `restore.sh`, grouped by what you want to make. You don
 
 For ghost-editor's B-roll checks, give Claude your Gemini key when it asks (it is never stored in the repo).
 
+## 0. Show Claude a video
+
+| Skill | Use it for | Example request |
+|---|---|---|
+| /watch (plugin) | Claude watches a video file or link: frames plus transcript, or Gemini watches the whole thing. Good for "make it like this one" and for reviewing your own cut | "/watch my-reel.mp4 and tell me where the pacing drags" |
+
+In cloud sessions YouTube links can't be downloaded (its video servers are blocked); with the Gemini option, Google watches YouTube links itself. Transcribing a local file needs WhisperX (1.5 GB, set up on first use) or a Groq or OpenAI key.
+
 ## 1. Edit footage you recorded
 
 | Skill | Use it for | Example request |

@@ -86,6 +86,9 @@ if command -v claude >/dev/null; then
       done
     fi
   else echo "could not install plugin motion-graphic"; fi
+  # watch (claude-video): /watch a video file or link: frames + transcript, or Gemini watches it
+  claude plugin marketplace add bradautomates/claude-video >/dev/null 2>&1 || claude plugin marketplace update claude-video >/dev/null 2>&1
+  claude plugin install watch@claude-video --scope user >/dev/null 2>&1 && echo "installed plugin watch" || echo "could not install plugin watch"
 else
   echo "claude CLI not found: install designer-skills in Claude Code with /plugin marketplace add Owl-Listener/designer-skills"
 fi
@@ -102,7 +105,7 @@ echo "--- dependencies"
 if command -v apt-get >/dev/null; then
   apt-get install -y -q libegl1 >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q libegl1 >/dev/null 2>&1)
 fi
-python3 -m pip install -q openai-whisper opencv-python google-genai 'skia-python>=87.6' numpy pillow scipy
+python3 -m pip install -q yt-dlp openai-whisper opencv-python google-genai 'skia-python>=87.6' numpy pillow scipy
 # onnxruntime-node (pulled in by HyperFrames) otherwise tries to download GPU files and fails without a GPU
 grep -q 'onnxruntime-node-install-cuda' "$HOME/.npmrc" 2>/dev/null || echo 'onnxruntime-node-install-cuda=skip' >> "$HOME/.npmrc"
 
