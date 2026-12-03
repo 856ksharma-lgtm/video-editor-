@@ -23,6 +23,7 @@ Skills for making video and animation with Claude Code, collected from their ori
 |---|---|---|
 | remotion-* (14) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | No licence for redistribution |
 | lemo-opuscar | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Its instructions are CC BY-NC (non-commercial). On first use it downloads its style library into `~/lemo-opuscar`. Needs ffmpeg 7+ (Ubuntu 24.04 has 6.1): `restore.sh` installs a checked static build into `~/.local/opt/ffmpeg7`, used only by this skill |
+| designer-skills (9 plugins, 111 skills plus slash commands such as `/start-here`) | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | Packaged as Claude Code plugins: `restore.sh` installs them with `claude plugin install` |
 | OpenMontage (project, with 49 project skills) | [openmontageinc/openmontage](https://github.com/openmontageinc/openmontage) | A whole project (AGPL), not a skill folder. Installed only with `--openmontage`, into `~/openmontage`; open that folder to use it |
 
 ## Install
