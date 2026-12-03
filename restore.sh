@@ -76,9 +76,22 @@ if command -v claude >/dev/null; then
   # HyperFrames (HeyGen): 9 skills for making videos from HTML
   claude plugin marketplace add heygen-com/hyperframes >/dev/null 2>&1 || claude plugin marketplace update hyperframes >/dev/null 2>&1
   claude plugin install hyperframes@hyperframes --scope user >/dev/null 2>&1 && echo "installed plugin hyperframes" || echo "could not install plugin hyperframes"
+  # motion-graphic (JakeB-5): brief to a single-file, beat-synced canvas motion graphic; its checker needs puppeteer-core
+  claude plugin marketplace add JakeB-5/motion-graphic-skill >/dev/null 2>&1 || claude plugin marketplace update motion-graphic-skill >/dev/null 2>&1
+  if claude plugin install motion-graphic@motion-graphic-skill --scope user >/dev/null 2>&1; then
+    echo "installed plugin motion-graphic"
+    if [ "$NODEPS" = 0 ]; then
+      for MG in "$HOME"/.claude/plugins/cache/motion-graphic-skill/motion-graphic/*/skills/motion-graphic/scripts; do
+        [ -d "$MG/node_modules/puppeteer-core" ] || npm i --silent --no-audit --no-fund --prefix "$MG" puppeteer-core@23
+      done
+    fi
+  else echo "could not install plugin motion-graphic"; fi
 else
   echo "claude CLI not found: install designer-skills in Claude Code with /plugin marketplace add Owl-Listener/designer-skills"
 fi
+
+# 6. Three.js graphics skills (28, MIT), installed by their own npm installer
+npx -y threejs-awesome-graphics-agent-skills@latest install --agent claude-code >/dev/null 2>&1 && echo "installed 28 threejs-* skills" || echo "could not install the threejs-* skills"
 
 if [ "$NODEPS" = 1 ]; then
   [ "$OPENMONTAGE" = 1 ] && echo "--openmontage skipped with --no-deps"

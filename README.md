@@ -25,6 +25,8 @@ Skills for making video and animation with Claude Code, collected from their ori
 | remotion-* (14) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | No licence for redistribution |
 | lemo-opuscar | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Its instructions are CC BY-NC (non-commercial). On first use it downloads its style library into `~/lemo-opuscar`. Needs ffmpeg 7+ (Ubuntu 24.04 has 6.1): `restore.sh` installs a checked static build into `~/.local/opt/ffmpeg7`, used only by this skill |
 | designer-skills (33 plugins: the repo's 9, with 111 skills and slash commands such as `/start-here`, plus 24 from the author's program-management, design-leadership, AI-design and inclusive-design repos) | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | Packaged as Claude Code plugins: `restore.sh` installs them with `claude plugin install` |
+| motion-graphic (plugin) | [JakeB-5/motion-graphic-skill](https://github.com/JakeB-5/motion-graphic-skill) | Packaged as a Claude Code plugin (MIT); `restore.sh` also installs puppeteer-core for its checker |
+| threejs-* (28) | [scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills) | Installed with its own npm installer (MIT) |
 | hyperframes (plugin, 9 skills) | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Packaged as a Claude Code plugin (Apache-2.0) |
 | OpenMontage (project, with 49 project skills) | [openmontageinc/openmontage](https://github.com/openmontageinc/openmontage) | A whole project (AGPL), not a skill folder. Installed only with `--openmontage`, into `~/openmontage`; open that folder to use it |
 
