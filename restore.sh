@@ -91,7 +91,7 @@ else
 fi
 
 # 6. Three.js graphics skills (28, MIT), installed by their own npm installer
-npx -y threejs-awesome-graphics-agent-skills@latest install --agent claude-code >/dev/null 2>&1 && echo "installed 28 threejs-* skills" || echo "could not install the threejs-* skills"
+npx -y threejs-awesome-graphics-agent-skills@latest install --agent claude-code --force >/dev/null 2>&1 && echo "installed 28 threejs-* skills" || echo "could not install the threejs-* skills"
 
 if [ "$NODEPS" = 1 ]; then
   [ "$OPENMONTAGE" = 1 ] && echo "--openmontage skipped with --no-deps"
