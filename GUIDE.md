@@ -18,6 +18,18 @@ For ghost-editor's B-roll checks, give Claude your Gemini key when it asks (it i
 
 In cloud sessions YouTube links can't be downloaded (its video servers are blocked); with the Gemini option, Google watches YouTube links itself. Transcribing a local file needs WhisperX (1.5 GB, set up on first use) or a Groq or OpenAI key.
 
+## 0b. Research before you film
+
+| Skill | Use it for | Example request |
+|---|---|---|
+| faceless-niche-finder | Find a YouTube niche worth starting: young channels getting big views, their format, and a channel plan with first video ideas (reads public YouTube data with yt-dlp, no API key) | "Find me a faceless niche in history or mysteries" |
+| reverse-niche | Break down competitor channels: outliers, flops, hooks, titles, formula, format fatigue, and ideas to beat them | "Analyse these 3 Shorts channels and tell me what works" |
+| content-research-writer | Research a topic with sources and citations, sharpen hooks, and outline a script | "Research the history of chai and outline a 60 s script" |
+| competitive-ads-extractor | See what competitors' ads say and which angles work (Facebook, LinkedIn ad libraries) | "What are skincare brands saying in their ads?" |
+| lead-research-assistant | Find brands or companies to pitch, with how to reach them | "Find 10 brands that sponsor tech creators" |
+
+The two niche skills read public YouTube pages with yt-dlp. In cloud sessions YouTube can block it (it already blocks video downloads there); on your own computer they work as intended. reverse-niche downloads videos only for its optional contact sheets.
+
 ## 1. Edit footage you recorded
 
 | Skill | Use it for | Example request |
