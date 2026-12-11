@@ -16,6 +16,8 @@ Skills for making video and animation with Claude Code, collected from their ori
 | gsap-* (8) | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | GSAP animation: core, timeline, ScrollTrigger, plugins, React, other frameworks, utils, performance |
 | 11 animation skills | [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | breakdown, dan-koe, graph, kurzgesagt, low-poly, map-route, minecraft, minimalistic-graphics, stick-figure, zach-d-films, zach-3d-films (in `bundles/`, kept together with their kit) |
 | explainer-default, explainer-engaging, explainer-high-energy, motion-broll, object-separation, sound-effects | [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) | Code-rendered product explainers and promos, motion B-roll for talking-head videos, background separation (SAM 2) and sound-effect passes |
+| faceless-niche-finder | [sayfullahtheOG/faceless-niche-finder](https://github.com/sayfullahtheOG/faceless-niche-finder) | Find a YouTube niche worth starting from real YouTube data (young channels with big views), with a channel plan. No API key |
+| reverse-niche | [jutsuhq/reverse-niche-skill](https://github.com/jutsuhq/reverse-niche-skill) | Break down competitor channels (YouTube, Shorts, TikTok): outliers, flops, hooks, titles, format fatigue, video ideas |
 | openverse | written for this repo | Find and download openly licensed images and audio from Openverse, with credit lines |
 
 **Downloaded from their own repos by `restore.sh`:**
@@ -23,6 +25,7 @@ Skills for making video and animation with Claude Code, collected from their ori
 | Skill | Source | Why not stored here |
 |---|---|---|
 | remotion-* (14) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | No licence for redistribution |
+| content-research-writer, competitive-ads-extractor, lead-research-assistant | [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | Repo is Apache-2.0 but has no licence file to keep beside copies, so `restore.sh` fetches these three research skills |
 | lemo-opuscar | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Its instructions are CC BY-NC (non-commercial). On first use it downloads its style library into `~/lemo-opuscar`. Needs ffmpeg 7+ (Ubuntu 24.04 has 6.1): `restore.sh` installs a checked static build into `~/.local/opt/ffmpeg7`, used only by this skill |
 | designer-skills (33 plugins: the repo's 9, with 111 skills and slash commands such as `/start-here`, plus 24 from the author's program-management, design-leadership, AI-design and inclusive-design repos) | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | Packaged as Claude Code plugins: `restore.sh` installs them with `claude plugin install` |
 | motion-graphic (plugin) | [JakeB-5/motion-graphic-skill](https://github.com/JakeB-5/motion-graphic-skill) | Packaged as a Claude Code plugin (MIT); `restore.sh` also installs puppeteer-core for its checker |

@@ -47,6 +47,18 @@ else
 fi
 rm -rf "$TMP"
 
+# 3b. Research skills from ComposioHQ/awesome-claude-skills (Apache-2.0 for the repo, but no licence file to keep
+#     beside the copies), fetched from their own repo: research for scripts, competitors' ads, and leads
+TMP="$(mktemp -d)"
+if git clone -q --depth 1 https://github.com/ComposioHQ/awesome-claude-skills "$TMP/awesome"; then
+  for n in content-research-writer competitive-ads-extractor lead-research-assistant; do
+    if [ -f "$TMP/awesome/$n/SKILL.md" ]; then rm -rf "$DEST/$n"; cp -a "$TMP/awesome/$n" "$DEST/$n"; echo "installed $n"; else echo "could not find $n in awesome-claude-skills"; fi
+  done
+else
+  echo "could not download the research skills from github.com/ComposioHQ/awesome-claude-skills"
+fi
+rm -rf "$TMP"
+
 # 4. Lemo-Opuscar: its instructions are CC BY-NC, so the skill is fetched from its own repo;
 #    on first use it downloads its style library into ~/lemo-opuscar
 TMP="$(mktemp -d)"
